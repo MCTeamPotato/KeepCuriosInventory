@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "package": "me.kall.keepcuriosinventory.mixin",
+  "plugin": "me.kall.keepcuriosinventory.mixin.MixinConfigPlugin",
+  "compatibilityLevel": "JAVA_8",
+  "overwrites": {
+    "conformVisibility": false
+  },
+  "minVersion": "0.8",
+  "client": [
+  ],
+  "mixins": [
+    "CuriosEventHandlerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

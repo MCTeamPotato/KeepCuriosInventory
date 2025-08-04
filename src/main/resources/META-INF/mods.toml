@@ -1,0 +1,13 @@
+modLoader = "javafml"
+loaderVersion = "[36,)"
+#issueTrackerURL = ""
+license = "GNU Lesser General Public License v3.0"
+
+[[mods]]
+modId = "keepcuriosinventory"
+version = "${version}"
+displayName = "KeepCuriosInventory"
+authors = "Kall"
+description = '''
+'''
+#logoFile = ""
