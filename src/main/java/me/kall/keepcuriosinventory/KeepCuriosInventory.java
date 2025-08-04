@@ -2,12 +2,15 @@ package me.kall.keepcuriosinventory;
 
 import com.google.common.collect.Lists;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -20,15 +23,15 @@ public final class KeepCuriosInventory {
     public static final String MOD_NAME = "KeepCuriosInventory";
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
 
-    public KeepCuriosInventory(FMLJavaModLoadingContext context) {
-        context.registerConfig(ModConfig.Type.COMMON, config);
+    public KeepCuriosInventory(IEventBus modEventBus, Dist dist, @NotNull ModContainer container) {
+        container.registerConfig(ModConfig.Type.COMMON, config);
     }
 
-    public static final ForgeConfigSpec config;
-    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> curiosBlacklist;
+    public static final ModConfigSpec config;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> curiosBlacklist;
 
     static {
-        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         builder.push("KeepCuriosInventory");
         curiosBlacklist = builder.comment("Items here will always drop.").defineList("curiosBlacklist", Lists.newArrayList(), o -> o instanceof String);
         builder.pop();
