@@ -3,9 +3,9 @@ package me.kall.keepcuriosinventory;
 import com.google.common.collect.Lists;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.Nullable;
@@ -20,8 +20,8 @@ public final class KeepCuriosInventory {
     public static final String MOD_NAME = "KeepCuriosInventory";
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
 
-    public KeepCuriosInventory(FMLJavaModLoadingContext context) {
-        context.registerConfig(ModConfig.Type.COMMON, config);
+    public KeepCuriosInventory() {
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, config);
     }
 
     public static final ForgeConfigSpec config;
