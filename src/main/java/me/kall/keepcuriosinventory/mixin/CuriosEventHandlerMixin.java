@@ -13,7 +13,7 @@ import top.theillusivec4.curios.common.event.CuriosEventHandler;
 
 @Mixin(CuriosEventHandler.class)
 public abstract class CuriosEventHandlerMixin {
-    @Redirect(method = "lambda$playerDrops$20", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/GameRules;getBoolean(Lnet/minecraft/world/level/GameRules$Key;)Z", remap = true), remap = false)
+    @Redirect(method = "lambda$playerDrops$10", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/GameRules;getBoolean(Lnet/minecraft/world/level/GameRules$Key;)Z", remap = true), remap = false)
     private static boolean onDrop(GameRules instance, GameRules.Key<GameRules.BooleanValue> key) {
         return true;
     }
