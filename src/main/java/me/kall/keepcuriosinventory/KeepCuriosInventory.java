@@ -39,7 +39,7 @@ public final class KeepCuriosInventory {
 
     public static boolean isBlacklisted(@Nullable ResourceLocation id) {
         if (id == null) return false;
-        if (BLACKLIST == null) BLACKLIST = curiosBlacklist.get().stream().map(ResourceLocation::parse).collect(Collectors.toSet());
+        if (BLACKLIST == null) BLACKLIST = curiosBlacklist.get().stream().map(ResourceLocation::new).collect(Collectors.toSet());
         return BLACKLIST.contains(id);
     }
 }
